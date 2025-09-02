@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP Digital Hub - IT and Software Solutions</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-red-100">
+  <!-- Navbar -->
+  <div class="mobile-only fixed top-5 right-5 z-50">
+    <button id="mobile-menu-button" class="p-3 bg-red-500 text-white rounded-full shadow-lg">
+      <i class="ri-menu-line text-xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu"
+    class="mobile-only fixed inset-0 bg-black bg-opacity-70 z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="absolute right-0 top-0 h-full w-3/4 bg-white shadow-lg p-6 mobile-menu">
+      <button id="close-menu" class="absolute top-5 right-5 text-2xl text-gray-700">
+        <i class="ri-close-line"></i>
+      </button>
+      <div class="text-3xl font-bold text-red-500 mb-10 mt-10">VIP Digital Hub</div>
+      <ul class="space-y-6 text-lg">
+        <li><a href="#" class="block py-2 hover:text-red-500">Home</a></li>
+        <li><a href="#" class="block py-2 hover:text-red-500">About Us</a></li>
+        <li class="relative">
+          <a href="#" class="block py-2 hover:text-red-500 flex items-center justify-between">
+            Services <i class="ri-arrow-down-s-line"></i>
+          </a>
+          <ul class="pl-5 mt-2 space-y-3 text-gray-600">
+            <li><a href="#" class="block py-1 hover:text-red-500">Website Design</a></li>
+            <li><a href="#" class="block py-1 hover:text-red-500">Graphic Design</a></li>
+            <li><a href="#" class="block py-1 hover:text-red-500">Digital Marketing</a></li>
+            <li><a href="#" class="block py-1 hover:text-red-500">Android Apps</a></li>
+          </ul>
+        </li>
+        <li><a href="#" class="block py-2 hover:text-red-500">Pages</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="desktop-only bg-white w-full md:w-[90%] lg:w-[80%] mx-auto shadow-md rounded-bl-3xl rounded-br-3xl 
+     border-l-2 border-r-2 border-b-[8px] border-red-500">
+    <div class="flex flex-col md:flex-row justify-between items-center py-4 md:py-6 px-5 md:px-10">
+      <div class="text-2xl md:text-3xl lg:text-4xl font-bold text-red-500 mb-2 md:mb-4">VIP Digital Hub</div>
+      <ul
+        class="flex flex-wrap justify-center text-lg md:text-xl space-x-4 md:space-x-6 lg:space-x-10 text-gray-700 font-medium">
+        <li class="relative group">
+          <a href="#"
+            class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-500 after:transition-all after:duration-300 hover:text-red-500 hover:after:w-full">
+            Home
+          </a>
+        </li>
+        <li class="relative group">
+          <a href="#"
+            class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-500 after:transition-all after:duration-300 hover:text-red-500 hover:after:w-full">
+            About Us
+          </a>
+        </li>
+        <li class="relative group">
+          <a href="#"
+            class="hover:text-red-500 flex items-center dropdown-toggle relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-500 after:transition-all after:duration-300">
+            Services <i class="ri-arrow-down-s-line ml-1"></i>
+          </a>
+          <ul
+            class="dropdown-menu absolute left-0 mt-2 w-48 md:w-72 lg:w-96 bg-white shadow-md rounded border-r-[5px] border-b-[8px] rounded-br-xl border-red-500 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10">
+            <li>
+              <a href="#"
+                class="block px-4 py-2 hover:bg-gray-100 relative pl-4 hover:border-l-[10px] hover:border-l-red-500 transition-all duration-300">
+                Website Design & Development
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="block px-4 py-2 hover:bg-gray-100 relative pl-4 hover:border-l-[10px] hover:border-l-red-500 transition-all duration-300">
+                Graphic Design
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="block px-4 py-2 hover:bg-gray-100 relative pl-4 hover:border-l-[10px] hover:border-l-red-500 transition-all duration-300">
+                Digital Marketing
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="block px-4 py-2 hover:bg-gray-100 relative pl-4 hover:border-l-[10px] hover:border-l-red-500 transition-all duration-300">
+                Android Apps
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="relative group">
+          <a href="#"
+            class="relative after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-500 after:transition-all after:duration-300 hover:text-red-500 hover:after:w-full">
+            Pages
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="px-4 ">
+    <div class="ml-0 md:ml-10 lg:ml-20 py-10 md:py-16 lg:py-24" id="allContent">
+      <div
+        class="flex gap-3 md:gap-5 font-bold text-sm sm:text-lg md:text-xl lg:text-2xl tracking-tight items-center justify-center md:justify-start"
+        id="brand">
+        BRAND BUILDING AGENCY
+        <div class="h-px w-10 sm:w-16 md:w-22 bg-black mt-1 hidden sm:block" id="line"></div>
+      </div>
+      <div
+        class="text-5xl sm:text-7xl md:text-8xl lg:text-[15rem] leading-[80%] font-extrabold text-center md:text-left"
+        id="strix">VIP</div>
+      <div class="flex flex-col md:flex-row items-center md:items-end justify-center md:justify-start gap-2 md:gap-0">
+        <div class="font-extrabold text-red-600 leading-[100%] text-3xl sm:text-4xl md:text-5xl lg:text-7xl"
+          id="digital">DIGITAL</div>
+        <div class="font-extrabold leading-[100%] text-3xl sm:text-4xl md:text-5xl lg:text-7xl" id="hub">HUB</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20 mt-16 md:mt-28 bg-gradient-to-br from-red-600 to-red-900 text-white">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 text-center">
+        <div class="stat-item">
+          <h3 class="text-4xl md:text-5xl font-bold mb-2 text-yellow-400">250</h3>
+          <p class="text-lg md:text-xl font-medium">Projects Completed</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="text-4xl md:text-5xl font-bold mb-2 text-yellow-400">120</h3>
+          <p class="text-lg md:text-xl font-medium">Happy Clients</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="text-4xl md:text-5xl font-bold mb-2 text-yellow-400">15</h3>
+          <p class="text-lg md:text-xl font-medium">Team Members</p>
+        </div>
+        <div class="stat-item">
+          <h3 class="text-4xl md:text-5xl font-bold mb-2 text-yellow-400">5</h3>
+          <p class="text-lg md:text-xl font-medium">Years Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="bg-white py-12 md:py-20">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl text-center mb-5 text-gray-800 font-bold">Our Services</h2>
+      <div class="w-16 md:w-20 h-1 bg-yellow-400 rounded mx-auto mb-5"></div>
+      <p class="text-base md:text-lg text-center mb-10 md:mb-16 text-gray-600 max-w-3xl mx-auto">
+        We provide comprehensive digital solutions to help your business grow
+      </p>
+
+      <!-- Website Design Section -->
+      <div class="mb-12 md:mb-16">
+        <h3 class="text-xl md:text-2xl mb-6 text-red-600 text-center font-semibold pb-2 border-b-2 border-yellow-200">
+          Website Design & Development
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
+          <!-- Business Website -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto h-[250px] rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="ri-briefcase-line text-6xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Business Websites</h4>
+            <p class="text-gray-600 mb-3 text-base">Professional websites for businesses of all sizes</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+
+          <!-- Personal Website -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-user text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Personal Websites</h4>
+            <p class="text-gray-600 mb-3 text-base">Custom personal websites and portfolios</p>
+           <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+
+          <!-- E-commerce Website -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-shopping-cart text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">E-commerce Stores</h4>
+            <p class="text-gray-600 mb-3 text-base">Online stores with secure payment integration</p>
+           <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+
+          <!-- Educational Website -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-graduation-cap text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Educational Websites</h4>
+            <p class="text-gray-600 mb-3 text-base">Websites for schools, colleges, and coaching institutes</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+
+          <!-- Restaurant Website -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-utensils text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Restaurant Websites</h4>
+            <p class="text-gray-600 mb-3 text-base">Menu, ordering, and reservation systems</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+
+          <!-- Healthcare Website -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-hospital text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Healthcare Websites</h4>
+            <p class="text-gray-600 mb-3 text-base">Websites for hospitals and clinics</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other service sections (Graphic Design, Digital Marketing, Android Apps) follow the same pattern -->
+      <!-- Graphic Design Section -->
+      <div class="mb-12 md:mb-[60px]">
+        <h3
+          class="text-xl md:text-2xl lg:text-[1.8rem] mb-6 md:mb-[30px] text-red-600 text-center font-semibold pb-2 md:pb-[10px] border-b-2 border-yellow-200">
+          Graphic Design
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[30px] justify-items-center">
+          <!-- Logo Design -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-palette text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Logo Design</h4>
+            <p class="text-gray-600 mb-3 text-base">Unique and memorable logos for your brand</p>
+           <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+
+          <!-- Social Media Posts -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-share-alt text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Social Media Posts</h4>
+            <p class="text-gray-600 mb-3 text-base">Engaging content for social media platforms</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+
+          <!-- Business Cards -->
+          <div
+            class="bg-gray-50 p-6 w-[400px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-address-card text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Business Cards</h4>
+            <p class="text-gray-600 mb-3 text-base">Professional business card designs</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Marketing Section -->
+      <div class="mb-12   md:mb-[60px]">
+        <h3
+          class="text-xl md:text-2xl lg:text-[1.8rem] mb-6 md:mb-[30px] text-red-600 text-center font-semibold pb-2 md:pb-[10px] border-b-2 border-yellow-200">
+          Digital Marketing
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-5 md:gap-[30px] justify-center items-center ">
+          <!-- Social Media Marketing -->
+          <div
+            class="bg-gray-50 p-6 w-[700px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-hashtag text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">Social Media Marketing</h4>
+            <p class="text-gray-600 mb-3 text-base">Facebook, Instagram, WhatsApp marketing</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Custom Package
+</a>
+          </div>
+
+          <!-- SEO Services -->
+          <div
+            class="bg-gray-50 p-6 w-[700px] mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fas fa-search text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">SEO Services</h4>
+            <p class="text-gray-600 mb-3 text-base">Search engine optimization for better visibility</p>
+            <a href="#"
+   class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+   Starting at ₹1,999
+</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Android Apps Section -->
+      <div class="mb-12 md:mb-[60px]">
+        <h3
+          class="text-xl md:text-2xl lg:text-[1.8rem] mb-6 md:mb-[30px] text-red-600 text-center font-semibold pb-2 md:pb-[10px] border-b-2 border-yellow-200">
+          Android Apps
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 gap-5 md:gap-[30px] justify-items-center">
+          <!-- App Development -->
+          <div
+            class="bg-gray-50 p-6 w-full mx-auto rounded-lg text-center transition-all duration-300 shadow-md border-t-4 border-red-600 hover:-translate-y-2 hover:shadow-xl hover:bg-white hover:border-yellow-400">
+            <i class="fab fa-android text-5xl text-red-600 mb-4"></i>
+            <h4 class="text-2xl font-bold mb-3 text-gray-800">App Development</h4>
+            <p class="text-gray-600 mb-3 text-base">Custom Android applications</p>
+            <a href="#"
+              class="inline-block py-2 px-4 bg-yellow-400 text-gray-800 rounded-full font-semibold text-sm shadow-md hover:bg-yellow-500 transition">
+              Starting at ₹1,999
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="bg-gradient-to-br from-white via-red-600 to-red-200 py-20 px-6">
+    <div class="max-w-7xl mx-auto text-center mb-24">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-black mb-4">Our Portfolio</h1>
+      <h2 class="text-xl md:text-2xl  text-black">Check out some of our recent work</h2>
+    </div>
+
+    <div
+      class=" card1section3 bg-white sticky top-[10vh] rounded-2xl p-10 flex flex-col md:flex-row items-center gap-10  max-w-[1400px] mx-auto shadow-xl">
+      <div class="flex-1 gap-10  text-black ">
+        <h3 class="text-2xl md:text-3xl font-bold mb-4">Renewable Energy Landing Page</h3>
+        <p class="text-black mb-6 leading-relaxed">
+          See the power of data in action as we break down how analytics-driven decisions led to a surge in campaign
+          effectiveness.
+        </p>
+
+        <div class="flex flex-wrap gap-6 mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="text-purple-500 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 6.707 9.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                clip-rule="evenodd" />
+            </svg>
+            <span class="font-semibold text-lg">900% increase in ROI</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="text-purple-500 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 6.707 9.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                clip-rule="evenodd" />
+            </svg>
+            <span class="font-semibold text-lg">40% decrease in CAC</span>
+          </div>
+        </div>
+
+        <button class="bg-[#facc15] text-black font-bold px-6 py-3 rounded-full transition duration-300">
+          Read Full Case Study
+        </button>
+      </div>
+
+      <!-- Image -->
+      <div class="flex-1">
+        <img src="./img/e-learning-online-classes-.jpg" alt="Analytics Discussion"
+          class="rounded-xl  shadow-lg w-[80%] h-[80%] object-cover" />
+      </div>
+    </div>
+
+    <div
+      class="bg-white card2section3 sticky top-[10vh] rounded-2xl mt-20 p-10 flex flex-col md:flex-row items-center gap-10  max-w-[1400px] mx-auto shadow-xl">
+      <div class="flex-1 gap-10 text-black ">
+        <h3 class="text-2xl md:text-3xl font-bold mb-4">Renewable Energy Landing Page</h3>
+        <p class="text-black mb-6 leading-relaxed">
+          See the power of data in action as we break down how analytics-driven decisions led to a surge in campaign
+          effectiveness.
+        </p>
+
+        <div class="flex flex-wrap gap-6 mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="text-purple-500 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 6.707 9.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                clip-rule="evenodd" />
+            </svg>
+            <span class="font-semibold text-lg">900% increase in ROI</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="text-purple-500 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 6.707 9.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                clip-rule="evenodd" />
+            </svg>
+            <span class="font-semibold text-lg">40% decrease in CAC</span>
+          </div>
+        </div>
+
+        <button class="bg-[#facc15] text-black font-bold px-6 py-3 rounded-full transition duration-300">
+          Read Full Case Study
+        </button>
+      </div>
+
+      <!-- Image -->
+      <div class="flex-1">
+        <img src="./img/e-learning-online-classes-.jpg" alt="Analytics Discussion"
+          class="rounded-xl  shadow-lg w-[80%] h-[80%] object-cover" />
+      </div>
+    </div>
+
+    <div
+      class="card3section3 bg-white sticky top-[10vh] rounded-2xl p-10 mt-20 flex flex-col md:flex-row items-center gap-10  max-w-[1400px] mx-auto shadow-xl">
+      <div class="flex-1 gap-10 text-black ">
+        <h3 class="text-2xl md:text-3xl font-bold mb-4">Renewable Energy Landing Page</h3>
+        <p class="text-black mb-6 leading-relaxed">
+          See the power of data in action as we break down how analytics-driven decisions led to a surge in campaign
+          effectiveness.
+        </p>
+
+        <div class="flex flex-wrap gap-6 mb-6">
+          <div class="flex items-center gap-2">
+            <svg class="text-purple-500 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 6.707 9.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                clip-rule="evenodd" />
+            </svg>
+            <span class="font-semibold text-lg">900% increase in ROI</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="text-purple-500 w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd"
+                d="M16.707 5.293a1 1 0 00-1.414 0L9 11.586 6.707 9.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l7-7a1 1 0 000-1.414z"
+                clip-rule="evenodd" />
+            </svg>
+            <span class="font-semibold text-lg">40% decrease in CAC</span>
+          </div>
+        </div>
+
+        <button class="bg-[#facc15] text-black font-bold px-6 py-3 rounded-full transition duration-300">
+          Read Full Case Study
+        </button>
+      </div>
+
+      <!-- Image -->
+      <div class="flex-1">
+        <img src="./img/e-learning-online-classes-.jpg" alt="Analytics Discussion"
+          class="rounded-xl  shadow-lg w-[80%] h-[80%] object-cover" />
+      </div>
+    </div>
+  </section>
+
+
+  <section id="contact" class="py-16 px-6 md:px-20">
+    <div class="flex justify-center font-extrabold text-5xl mb-24">Contact Page</div>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+
+      <!-- Left Info -->
+      <div class="contact-left opacity-0">
+        <h2 class="text-3xl font-bold text-blue-900 mb-4">Let’s Talk About Your Project</h2>
+        <p class="text-gray-600 mb-6">
+          We’re ready to help you transform your digital presence. Contact us today!
+        </p>
+        <ul class="space-y-4 text-gray-700">
+          <li class="flex items-center space-x-3 contact-item">
+            <i class="fa-solid fa-globe text-red-500 text-xl"></i>
+            <span>vipdigitalhub.com</span>
+          </li>
+          <li class="flex items-center space-x-3 contact-item">
+            <i class="fa-solid fa-phone text-red-500 text-xl"></i>
+            <span>Call: 7000153244</span>
+          </li>
+          <li class="flex items-center space-x-3 contact-item">
+            <i class="fa-solid fa-envelope text-red-500 text-xl"></i>
+            <span>info@vipdigitalhub.com</span>
+          </li>
+          <li class="flex items-center space-x-3 contact-item">
+            <i class="fa-solid fa-location-dot text-red-500 text-xl"></i>
+            <span>Based in India</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right Form -->
+      <form class="contact-form bg-white p-6 rounded-2xl shadow-lg space-y-4 opacity-0">
+        <input type="text" placeholder="Your Name"
+          class="form-field w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 transition transform hover:scale-105">
+        <input type="email" placeholder="Your Email"
+          class="form-field w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 transition transform hover:scale-105">
+        <input type="tel" placeholder="Your Phone"
+          class="form-field w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 transition transform hover:scale-105">
+
+        <select
+          class="form-field w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 transition transform hover:scale-105">
+          <option>Select Service</option>
+          <option>Web Development</option>
+          <option>Digital Marketing</option>
+          <option>SEO Optimization</option>
+          <option>UI/UX Design</option>
+        </select>
+
+        <textarea rows="4" placeholder="Your Message"
+          class="form-field w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 transition transform hover:scale-105"></textarea>
+
+        <button type="submit"
+          class="submit-btn w-full bg-red-500 text-white py-3 rounded-lg hover:bg-red-600 transition transform hover:scale-105">
+          Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+        </button>
+      </form>
+
+    </div>
+  </section>
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+
+      <!-- About -->
+      <div>
+        <h3 class="text-[#ffbe0b] text-xl font-semibold mb-4">VIP Digital Hub</h3>
+        <p class="text-gray-400">
+          Your partner for digital transformation. We provide innovative IT and software solutions to help businesses
+          thrive online.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-[#ffbe0b] text-xl font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="#home" class="hover:text-red-400 transition">Home</a></li>
+          <li><a href="#services" class="hover:text-red-400 transition">Services</a></li>
+          <li><a href="#portfolio" class="hover:text-red-400 transition">Portfolio</a></li>
+          <li><a href="#contact" class="hover:text-red-400 transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="text-[#ffbe0b] text-xl font-semibold mb-4">Services</h3>
+        <ul class="space-y-2">
+          <li><a href="#services" class="hover:text-red-400 transition">Web Development</a></li>
+          <li><a href="#services" class="hover:text-red-400 transition">Graphic Design</a></li>
+          <li><a href="#services" class="hover:text-red-400 transition">Digital Marketing</a></li>
+          <li><a href="#services" class="hover:text-red-400 transition">App Development</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h3 class="text-[#ffbe0b] text-xl font-semibold mb-4">Connect With Us</h3>
+        <div class="flex space-x-4 text-lg">
+          <a href="#" class="hover:text-blue-500 transition"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-pink-500 transition"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-blue-600 transition"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-gray-700 mt-10 pt-6 text-center">
+      <p class="text-[#ffbe0b]">&copy; 2023 VIP Digital Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+
+
+  <script src="./script.js"></script>
+</body>
+
+</html>

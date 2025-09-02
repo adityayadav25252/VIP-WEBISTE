@@ -1,0 +1,132 @@
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.mobile-menu.active {
+  transform: translateX(0);
+}
+
+/* Animation for the stats section */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-item {
+  animation: countUp 0.8s ease forwards;
+}
+
+/* Ensure dropdowns work on mobile */
+@media (max-width: 1023px) {
+  .desktop-only {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-only {
+    display: none;
+  }
+}
+
+/* Fix for the main section */
+#strix {
+  font-size: clamp(4rem, 15vw, 15rem);
+}
+
+#digital,
+#hub {
+  font-size: clamp(2rem, 8vw, 7rem);
+}
+
+/* Smooth transitions */
+.service-card {
+  transition: all 0.3s ease;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+#mobile-menu {
+  transition: opacity 0.3s ease;
+}
+
+
+@media (max-width: 640px) {
+  #strix {
+    font-size: 4rem !important;
+  }
+  
+  #digital, #hub {
+    font-size: 2.5rem !important;
+  }
+  
+  #brand {
+    font-size: 0.875rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #strix {
+    font-size: 5rem !important;
+  }
+  
+  #digital, #hub {
+    font-size: 3rem !important;
+  }
+}
+
+/* Service section responsiveness */
+@media (max-width: 640px) {
+  .service-card {
+    margin-bottom: 1rem;
+  }
+  
+  .stat-item h3 {
+    font-size: 2rem !important;
+  }
+  
+  .stat-item p {
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #strix {
+    font-size: 4.5rem;
+  }
+  
+  #digital, #hub {
+    font-size: 2.5rem;
+  }
+  
+  #allContent {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #strix {
+    font-size: 3.5rem;
+  }
+  
+  #digital, #hub {
+    font-size: 2rem;
+  }
+  
+  #brand {
+    font-size: 0.875rem;
+  }
+}
+
